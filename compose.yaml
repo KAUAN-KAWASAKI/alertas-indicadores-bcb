@@ -1,0 +1,33 @@
+# Sobe tudo que a API precisa para rodar no seu computador:
+#   docker compose up -d
+# Depois rode a aplicação pelo IntelliJ (ou ./mvnw spring-boot:run).
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: alertas
+      POSTGRES_USER: alertas
+      POSTGRES_PASSWORD: alertas
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alertas -d alertas"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:8-alpine
+    ports:
+      - "6379:6379"
+
+  # Servidor de e-mail falso: os e-mails enviados aparecem em http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  postgres-dados:
