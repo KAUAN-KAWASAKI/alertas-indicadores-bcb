@@ -1,0 +1,7 @@
+CREATE TABLE usuarios (
+    id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome       VARCHAR(100) NOT NULL,
+    email      VARCHAR(255) NOT NULL UNIQUE,
+    senha_hash VARCHAR(100) NOT NULL,
+    criado_em  TIMESTAMPTZ  NOT NULL
+);
